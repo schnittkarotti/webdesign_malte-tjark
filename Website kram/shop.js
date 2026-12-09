@@ -9,9 +9,9 @@ const swatches = document.querySelectorAll(".swatch");         // die Farb-Butto
    Über einen Server (http://) wird die .glb-Datei normal geladen.
    Beim Öffnen per Doppelklick (file://) blockiert der Browser das, deshalb
    wird dann die eingebettete Version aus model-data.js verwendet. */
-const MODEL_FILE = "Tjarksclickdingens.glb";
+const MODEL_FILE = viewer.getAttribute("src") || "Tjarksclickdingens.glb";
 
-if (location.protocol === "file:") {
+if (location.protocol === "file:" && !viewer.hasAttribute("src")) {
 	const script = document.createElement("script");
 	script.src = "model-data.js";
 	script.onload = () => { viewer.src = window.KEYBOARD_MODEL; };
@@ -37,9 +37,10 @@ const originalMetalColors = new Map();
 
 function updateSliderImages(swatch) {
 	const variant = swatch.dataset.sliderVariant;
+	const names = ["Krop", "Handle", "Main", "Ball", "Batery"];
 	document.querySelectorAll(".slider-track img").forEach((image, index) => {
 		image.src = image.dataset[variant];
-		image.alt = `Bild ${index + 1} der ${swatch.textContent.trim()}-Variante`;
+		image.alt = `${names[index] || `Bild ${index + 1}`} der ${swatch.textContent.trim()}-Variante`;
 	});
 }
 

@@ -14,12 +14,18 @@ class MyHeader extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
     <header>
+	
+		
+
 		<div class="logo">
-		<h1>
-		main
+
+		<img src="img/Bild.png" alt="Beschreibung" style="max-width: 8%; height: auto; float: right;">
+		
+		<h1 style="text-align: center;">
+		Cyberdeck-shop
 		</h1>
-		<h3>
-		sub
+		<h3 style="text-align: center;">
+		A shop for Nerd and Geek stuff
 		</h3>
 	</div>
 	<nav aria-label="Hauptnavigation">
@@ -69,7 +75,7 @@ class MySidenav extends HTMLElement {
 
     <div class="sidenav">
 	<nav id="side-navigation" aria-label="Seitennavigation">
-  		<a href="#">Link</a>
+  		<a href="krop.html">Link</a>
   		<a href="#">Link</a>
   		<a href="#">Link</a>
 	</nav>
