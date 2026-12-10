@@ -7,11 +7,28 @@ header {																								/* definiert den header */
 
 
 	.logo {														/*selbsterklärend*/
+		position: relative;
 		color:#ffffff;
 		background-color: var(--accent);
 		border: thin solid;
 		border-radius: 1em 1em 0 0;
 		padding: 0.5em;
+	}
+
+	.logo h1,
+	.logo h3 {
+		width: 100%;
+		margin-inline: 0;
+		text-align: center;
+	}
+
+	.logo img {
+		position: absolute;
+		top: 50%;
+		right: 0.75em;
+		width: clamp(70px, 8vw, 110px);
+		height: auto;
+		transform: translateY(-50%);
 	}
 	ul {																	/* alle ul sind für nav-bar*/
   		list-style-type: none;

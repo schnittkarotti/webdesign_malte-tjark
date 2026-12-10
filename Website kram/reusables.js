@@ -19,12 +19,12 @@ class MyHeader extends HTMLElement {
 
 		<div class="logo">
 
-		<img src="img/Bild.png" alt="Beschreibung" style="max-width: 8%; height: auto; float: right;">
+		<img src="img/Bild.png" alt="Logo">
 		
-		<h1 style="text-align: center;">
+		<h1>
 		Cyberdeck-shop
 		</h1>
-		<h3 style="text-align: center;">
+		<h3>
 		A shop for Nerd and Geek stuff
 		</h3>
 	</div>
@@ -77,6 +77,8 @@ class MySidenav extends HTMLElement {
 	<nav id="side-navigation" aria-label="Seitennavigation">
   		<a href="krop.html">Link</a>
   		<a href="#">Link</a>
+  		<a href="#">Link</a>
+		<a href="#">Link</a>
   		<a href="#">Link</a>
 	</nav>
     </div>
