@@ -9,7 +9,7 @@ const swatches = document.querySelectorAll(".swatch");         // die Farb-Butto
    Über einen Server (http://) wird die .glb-Datei normal geladen.
    Beim Öffnen per Doppelklick (file://) blockiert der Browser das, deshalb
    wird dann die eingebettete Version aus model-data.js verwendet. */
-const MODEL_FILE = viewer.getAttribute("src") || "Tjarksclickdingens.glb";
+const MODEL_FILE = "Tjarksclickdingens.glb";
 
 if (location.protocol === "file:") {
 	const script = document.createElement("script");
