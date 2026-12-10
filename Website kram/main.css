@@ -283,6 +283,78 @@ body {
 	color: #f2f2f2;															/* hell, damit der Text auf dunklem Grund lesbar ist */
 }
 
+.impressum-page {
+	width: 90%;
+	max-width: 1200px;
+	margin: 2em auto;
+	color: #f2f2f2;
+}
+
+.impressum-page > h1 {
+	padding-bottom: 0.25em;
+	border-bottom: 3px solid var(--accent);
+}
+
+.impressum-hint {
+	color: #f2f2f2;
+}
+
+.impressum-people {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2em;
+	margin: 1.5em 0 2em;
+}
+
+.impressum-person {
+	margin: 0;
+	background-color: #0a0a0abe;
+	border: 2px solid var(--accent);
+}
+
+.impressum-person img {
+	display: block;
+	width: 100%;
+	height: clamp(280px, 38vw, 480px);
+	object-fit: cover;
+	background-color: #141414;
+}
+
+.impressum-person .module-demo-video {
+	height: clamp(280px, 38vw, 480px);
+	aspect-ratio: auto;
+	object-fit: contain;
+	border: 0;
+}
+
+.impressum-person figcaption {
+	display: grid;
+	gap: 0.25em;
+	padding: 0.8em;
+	color: #ffffff;
+	text-align: center;
+	background-color: var(--accent);
+}
+
+.impressum-person figcaption strong {
+	font-size: 1.25rem;
+}
+
+.impressum-details {
+	padding: 1.5em;
+	background-color: #0a0a0abe;
+	border: 1px solid var(--accent);
+}
+
+.impressum-details h2 {
+	padding: 0.25em 0.4em;
+}
+
+.impressum-details p {
+	color: #f2f2f2;
+	line-height: 1.6;
+}
+
 .viewer {																	/* Rahmen um das 3D-Modell */
 	background-color: #0a0a0a;
 	border: thin solid var(--accent);
@@ -292,6 +364,28 @@ body {
 .viewer model-viewer {
 	width: 100%;
 	height: 400px;
+}
+
+.module-demo {
+	width: 90%;
+	max-width: 1200px;
+	margin: 2em auto;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2em;
+	align-items: center;
+}
+
+.module-demo-video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	background-color: #0a0a0a;
+	border: 2px solid var(--accent);
+}
+
+.module-demo-text h2 {
+	padding: 0.25em 0.4em;
 }
 
 .swatches {																	/* Farbauswahl unter dem 3D-Modell */
@@ -396,6 +490,14 @@ body {
 
 @media (max-width: 700px) {													/* Handy: alles untereinander */
 	.hero {
+		grid-template-columns: 1fr;
+	}
+
+	.impressum-people {
+		grid-template-columns: 1fr;
+	}
+
+	.module-demo {
 		grid-template-columns: 1fr;
 	}
 

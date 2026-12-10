@@ -31,7 +31,7 @@ class MyHeader extends HTMLElement {
 	<nav aria-label="Hauptnavigation">
 		<ul id="nav-links">
 			<li><a href="index.html">Startseite</a></li>
-			<li><a href="kontakt.html">Kontakt und Impressum</a></li>
+			<li><a href="Impressum.html">Kontakt und Impressum</a></li>
 		</ul>
 	</nav>
     </header>
@@ -45,22 +45,21 @@ class MyFooter extends HTMLElement {
     	<footer class="site-footer">
 		<div class="footer-content">
 			<section>
-				<h2>Schreinerei Meier</h2>
-				<p>Musterstraße 12<br>12345 Holzhausen</p>
+				<h2>[Name oder Unternehmen]</h2>
+				<p>[Straße und Hausnummer]<br>[PLZ und Ort]</p>
 			</section>
 			<section>
 				<h2>Kontakt</h2>
-				<p>Telefon: <a href="tel:+49305550123">030 555 01 23</a><br>
-				E-Mail: <a href="mailto:info@schreinerei-meier.example">info@schreinerei-meier.example</a></p>
+				<p>Telefon: [Telefonnummer]<br>
+				E-Mail: [E-Mail-Adresse]</p>
 			</section>
 			<section>
-				<h2>Öffnungszeiten</h2>
-				<p>Montag–Freitag: 9–18 Uhr<br>Samstag: 10–14 Uhr</p>
-				<p><a href="kontakt.html">Kontakt und Impressum</a></p>
+				<h2>Rechtliches</h2>
+				<p><a href="Impressum.html">Impressum</a></p>
 			</section>
 		</div>
 		<a href="https://open.spotify.com/intl-de/track/01ocASTlqQlmSqK2G7tbeE?si=e4ad6c2d73ab4a55" class="footer-note"> Quellen</a>
-		<p class="footer-copyright">&copy; 2026 Schreinerei Meier</p>
+		<p class="footer-copyright">&copy; [Jahr] [Name oder Unternehmen]</p>
 	</footer>
     `;
   }
