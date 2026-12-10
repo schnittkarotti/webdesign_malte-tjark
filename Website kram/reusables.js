@@ -45,13 +45,13 @@ class MyFooter extends HTMLElement {
     	<footer class="site-footer">
 		<div class="footer-content">
 			<section>
-				<h2>[Name oder Unternehmen]</h2>
-				<p>[Straße und Hausnummer]<br>[PLZ und Ort]</p>
+				<h2>Cyberdeck-Shop</h2>
+				<p>Tjuster-straße 7<br>38879 Schierke<br>Deutschland</p>
 			</section>
 			<section>
 				<h2>Kontakt</h2>
-				<p>Telefon: [Telefonnummer]<br>
-				E-Mail: [E-Mail-Adresse]</p>
+				<p>Telefon: 3242-4242<br>
+				E-Mail: Tjarks@cyberdeck-shop@gmail.com</p>
 			</section>
 			<section>
 				<h2>Rechtliches</h2>
@@ -59,7 +59,7 @@ class MyFooter extends HTMLElement {
 			</section>
 		</div>
 		<a href="https://open.spotify.com/intl-de/track/01ocASTlqQlmSqK2G7tbeE?si=e4ad6c2d73ab4a55" class="footer-note"> Quellen</a>
-		<p class="footer-copyright">&copy; [Jahr] [Name oder Unternehmen]</p>
+		<p class="footer-copyright">&copy; 2026 Cyberdeck-Shop</p>
 	</footer>
     `;
   }
