@@ -144,9 +144,11 @@ const track = document.querySelector(".slider-track");
 const prevButton = document.querySelector(".slider-prev");
 const nextButton = document.querySelector(".slider-next");
 
-/* Ein Klick scrollt etwa eine Bildbreite nach links bzw. rechts */
+/* Ein Klick bewegt den Slider genau um ein Bild inklusive Abstand */
 function scrollSlider(direction) {
-	const step = track.clientWidth * 0.6;
+	const firstSlide = track.querySelector("li");
+	const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+	const step = firstSlide.getBoundingClientRect().width + gap;
 	track.scrollBy({ left: direction * step, behavior: "smooth" });
 }
 

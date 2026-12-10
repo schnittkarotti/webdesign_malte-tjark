@@ -21,7 +21,7 @@ class MyHeader extends HTMLElement {
 
 		<img src="img/Bild.png" alt="Logo">
 		
-		<h1>
+		<h1 style: center>
 		Cyberdeck-shop
 		</h1>
 		<h3>
@@ -75,11 +75,12 @@ class MySidenav extends HTMLElement {
 
     <div class="sidenav">
 	<nav id="side-navigation" aria-label="Seitennavigation">
-  		<a href="krop.html">Link</a>
-  		<a href="#">Link</a>
-  		<a href="#">Link</a>
-		<a href="#">Link</a>
-  		<a href="#">Link</a>
+		<a href="index.html">Startseite</a>
+  		<a href="usb.html">Scrolling-Modul</a>
+  		<a href="handle.html">Handle-Modul</a>
+  		<a href="main.html">Main-Modul</a>
+		<a href="trackball.html">Trackball-Modul</a>
+  		<a href="battery.html">Battery-Modul</a>
 	</nav>
     </div>
     `;
