@@ -340,6 +340,10 @@ body {
 	scroll-snap-align: start;
 }
 
+.slider-track li a {
+	display: block;
+}
+
 .slider-track img {
 	display: block;
 	width: 100%;
