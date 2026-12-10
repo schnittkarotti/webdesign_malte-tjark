@@ -5,13 +5,17 @@
 const viewer = document.querySelector("#keyboard");           // das 3D-Modell
 const swatches = document.querySelectorAll(".swatch");         // die Farb-Buttons
 
+if (!viewer) {
+	console.error("3D-Viewer #keyboard wurde nicht gefunden");
+}
+
 /* ===== Teil 0: Modell laden =====
    Über einen Server (http://) wird die .glb-Datei normal geladen.
    Beim Öffnen per Doppelklick (file://) blockiert der Browser das, deshalb
    wird dann die eingebettete Version aus model-data.js verwendet. */
 const MODEL_FILE = "Tjarksclickdingens.glb";
 
-if (location.protocol === "file:") {
+if (viewer && location.protocol === "file:") {
 	const script = document.createElement("script");
 	script.src = "model-data.js";
 	const pfad = window.location.pathname;
@@ -30,11 +34,13 @@ if (location.protocol === "file:") {
 	}
 	script.onerror = () => console.error("model-data.js nicht gefunden");
 	document.head.appendChild(script);
-} else {
+} else if (viewer) {
 	viewer.src = MODEL_FILE;
 }
 
-viewer.addEventListener("error", (e) => console.error("Modellfehler:", e.detail));
+if (viewer) {
+	viewer.addEventListener("error", (e) => console.error("Modellfehler:", e.detail));
+}
 
 /* ===== Teil 1: Farbvarianten ===== */
 
@@ -67,7 +73,7 @@ function applyVariant(swatch) {
 	updateSliderImages(swatch);
 
 	// 1) 3D-Modell: Materialien nach Namen umfärben
-	if (viewer.model) {
+	if (viewer?.model) {
 		for (const material of viewer.model.materials) {
 			if (METALL_MATERIALS.includes(material.name)) {
 				if (!originalMetalColors.has(material)) {
@@ -122,10 +128,12 @@ swatches.forEach((button) => {
 });
 
 /* Modell-Farbe erst setzen, wenn das Modell fertig geladen ist */
-viewer.addEventListener("load", () => applyVariant(currentSwatch()));
-if (viewer.loaded) {
+if (viewer) {
+	viewer.addEventListener("load", () => applyVariant(currentSwatch()));
+}
+if (viewer?.loaded) {
 	applyVariant(currentSwatch());
-} else {
+} else if (viewer) {
 	// Akzentfarbe sofort setzen, auch wenn das Modell noch lädt
 	const selectedSwatch = currentSwatch();
 	document.documentElement.style.setProperty("--accent", selectedSwatch.dataset.accent);
@@ -146,12 +154,13 @@ const nextButton = document.querySelector(".slider-next");
 
 /* Ein Klick scrollt etwa eine Bildbreite nach links bzw. rechts */
 function scrollSlider(direction) {
+	if (!track) return;
 	const step = track.clientWidth * 0.6;
 	track.scrollBy({ left: direction * step, behavior: "smooth" });
 }
 
-prevButton.addEventListener("click", () => scrollSlider(-1));
-nextButton.addEventListener("click", () => scrollSlider(1));
+prevButton?.addEventListener("click", () => scrollSlider(-1));
+nextButton?.addEventListener("click", () => scrollSlider(1));
 
 
 /* ===== Teil 3: Animation per Knopfdruck in zwei Schritten abspielen =====
@@ -170,7 +179,7 @@ let step = 0;                     // welcher Abschnitt kommt als Nächstes
 let running = false;
 
 function setStepLabel() {
-	playButton.textContent = LABELS[step];
+	if (playButton) playButton.textContent = LABELS[step];
 }
 
 /* Abschnitt beendet: Animation anhalten und Knopf wieder freigeben */
@@ -181,11 +190,11 @@ function finishStep() {
 	step = (step + 1) % STOPS.length;
 	if (step === 0) {
 		setStepLabel();
-		playButton.textContent = LABELS[2];
+		if (playButton) playButton.textContent = LABELS[2];
 	} else {
 		setStepLabel();
 	}
-	playButton.disabled = false;
+	if (playButton) playButton.disabled = false;
 }
 
 /* Prüft laufend, ob der Stopp-Frame erreicht ist */
@@ -199,7 +208,7 @@ function watchStop(targetTime) {
 	requestAnimationFrame(() => watchStop(targetTime));
 }
 
-playButton.addEventListener("click", () => {
+if (playButton && viewer) playButton.addEventListener("click", () => {
 	if (running) return;
 	running = true;
 	playButton.disabled = true;
@@ -215,6 +224,6 @@ playButton.addEventListener("click", () => {
 });
 
 /* Falls die Animation am Ende von selbst stoppt */
-viewer.addEventListener("finished", finishStep);
+if (viewer) viewer.addEventListener("finished", finishStep);
 
 setStepLabel();
