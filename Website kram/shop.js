@@ -11,10 +11,23 @@ const swatches = document.querySelectorAll(".swatch");         // die Farb-Butto
    wird dann die eingebettete Version aus model-data.js verwendet. */
 const MODEL_FILE = viewer.getAttribute("src") || "Tjarksclickdingens.glb";
 
-if (location.protocol === "file:" && !viewer.hasAttribute("src")) {
+if (location.protocol === "file:") {
 	const script = document.createElement("script");
 	script.src = "model-data.js";
-	script.onload = () => { viewer.src = window.KEYBOARD_MODEL; };
+	const pfad = window.location.pathname;
+	if (pfad.includes("index.html")) {
+    	script.onload = () => { viewer.src = window.ALL_MODEL; };
+  	} else if (pfad.includes("main.html")) {
+    	script.onload = () => { viewer.src = window.MAIN_MODEL; };
+  	} else if (pfad.includes("usb.html")) {
+		script.onload = () => { viewer.src = window.USB_MODEL; };
+  	} else if (pfad.includes("trackball.html")) {
+		script.onload = () => { viewer.src = window.TRACKBALL_MODEL; };
+	} else if (pfad.includes("battery.html")) {
+		script.onload = () => { viewer.src = window.BATTERY_MODEL; };
+	} else if (pfad.includes("handle.html")) {
+		script.onload = () => { viewer.src = window.HANDLE_MODEL; };
+	}
 	script.onerror = () => console.error("model-data.js nicht gefunden");
 	document.head.appendChild(script);
 } else {
